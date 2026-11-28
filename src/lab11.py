@@ -1,4 +1,7 @@
 import pandas as pd
+from pathlib import Path
+
+
 
 # Завдання для всіх варіантів
 # 1. Завантажити дані з файлу data/sales_data.csv у DataFrame.
@@ -7,7 +10,8 @@ import pandas as pd
 # Ваш код починається тут
 
 # 1. Завантаження даних
-df = pd.read_csv('data/sales_data.csv', parse_dates=['date'])
+base_dir = Path(__file__).resolve().parent.parent  # папка LAB_11
+df = pd.read_csv(base_dir / 'data' / 'sales_data.csv', parse_dates=['date'])
 
 # 2. Первинний аналіз даних
 print("Перші 5 рядків:")
@@ -23,40 +27,46 @@ print(df.describe())
 # Приклад виконання завдання (з лекції)
 # Розкоментуйте та адаптуйте для свого варіанту
 
-# # 3. Фільтрація даних
-# filtered_df = df[(df['store_id'] == 1) & (df['quantity'] > 2)]
-# print("\nВідфільтровані дані:")
-# print(filtered_df)
-#
-# # 4. Сортування даних
-# sorted_df = df.sort_values(by=['date', 'order_id'], ascending=[True, False])
-# print("\nВідсортовані дані:")
-# print(sorted_df)
-#
-# # 5. Групування та агрегування даних
-# grouped_df = df.groupby(['store_id', 'product_id'])['quantity'].sum().reset_index()
-# print("\nЗгруповані дані:")
-# print(grouped_df)
-#
-# # 6. Додавання стовпця
-# # Спочатку обробимо пропущені значення в 'price', щоб уникнути помилок
-# df['price'] = df.groupby('store_id')['price'].transform(lambda x: x.fillna(x.mean()))
-# df['total_amount'] = df['quantity'] * df['price']
-# print("\nДані з новим стовпцем total_amount:")
-# print(df)
-#
-# # 7. Видалення стовпців
-# df_after_drop = df.drop(columns=['order_id', 'product_id'])
-# print("\nДані після видалення стовпців:")
-# print(df_after_drop)
-#
-# # 8. Обробка пропущених значень (вже частково зроблено)
-# # df['price'] = df.groupby('store_id')['price'].transform(lambda x: x.fillna(x.mean()))
-# print("\nДані після заповнення пропущених значень в 'price':")
-# print(df)
-#
-# # 9. Створення зведеної таблиці
-# df['month'] = df['date'].dt.month
-# pivot_table = df.pivot_table(values='total_amount', index='store_id', columns='month', aggfunc='sum')
-# print("\nЗведена таблиця:")
-# print(pivot_table)
+
+# 3. Вибрати рядки, де день тижня — понеділок
+monday_df = df[df['date'].dt.day_of_week == 0]
+print("\nРядки з понеділками:")
+print(monday_df)
+
+# 4. Сортування даних
+sorted_df = df.sort_values(by=['price', 'quantity'], ascending=[True, False])
+print("\nВідсортовані дані:")
+print(sorted_df)
+
+# 5. Групування та агрегування даних
+grouped_df = (
+    df.groupby(['store_id', 'product_id'])
+      .agg(quantity_sum=('quantity', 'sum'),
+           price_mean=('price', 'mean'))
+      .reset_index()
+)
+print("\nЗгруповані дані:")
+print(grouped_df)
+
+# 6. Додавання стовпця
+
+df['weekday'] = df['date'].dt.day_name()
+print("\nДані з новим стовпцем weekday:")
+print(df)
+
+# 7. Видалення стовпців
+df = df.drop(columns=['date', 'order_id'])
+print("\nДані після видалення стовпців:")
+print(df)
+
+# 8. Обробка пропущених значень
+df['quantity'] = df['quantity'].fillna(
+    df.groupby('store_id')['quantity'].transform('min'))
+print("\nДані після заповнення пропущених значень в 'quantity':")
+print(df)
+
+# 9. Створення зведеної таблиці
+pivot_table = df.pivot_table(values='price', index='store_id',
+                             columns='weekday', aggfunc='max')
+print("\nЗведена таблиця:")
+print(pivot_table)

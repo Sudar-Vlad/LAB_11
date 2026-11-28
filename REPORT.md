@@ -29,7 +29,57 @@
 
 ### Виведення програми
 ```
-# Результат виконання коду
+order_id       date  store_id  product_id  quantity  price    weekday
+0          1 2024-03-01         1         101         3   10.0     Friday
+1          2 2024-03-01         2         102         2   15.0     Friday
+2          3 2024-03-02         1         103         1   20.0   Saturday
+3          4 2024-03-02         3         101         4   10.0   Saturday
+4          5 2024-03-03         2         104         2   25.0     Sunday
+5          6 2024-03-03         1         102         5    NaN     Sunday
+6          7 2024-03-04         3         105         1   30.0     Monday
+7          8 2024-03-04         1         101         2   10.0     Monday
+8          9 2024-03-05         2         103         3   20.0    Tuesday
+9         10 2024-03-05         3         104         2   25.0    Tuesday
+10        11 2024-03-06         1         105         4   30.0  Wednesday
+11        12 2024-03-06         2         101         1   10.0  Wednesday
+12        13 2024-03-07         3         102         3   15.0   Thursday
+13        14 2024-03-07         1         103         2   20.0   Thursday
+14        15 2024-03-08         2         104         1    NaN     Friday
+15        16 2024-03-08         3         105         2   30.0     Friday
+16        17 2024-03-09         1         101         3   10.0   Saturday
+17        18 2024-03-09         2         102         2   15.0   Saturday
+18        19 2024-03-10         3         103         1   20.0     Sunday
+19        20 2024-03-10         1         104         4   25.0     Sunday
+20        21 2024-03-11         2         105         2   30.0     Monday
+21        22 2024-03-11         3         101         1   10.0     Monday
+22        23 2024-03-12         1         102         5   15.0    Tuesday
+23        24 2024-03-12         2         103         3   20.0    Tuesday
+24        25 2024-03-13         3         104         2   25.0  Wednesday
+25        26 2024-03-13         1         105         4   30.0  Wednesday
+26        27 2024-03-14         2         101         1   10.0   Thursday
+27        28 2024-03-14         3         102         3   15.0   Thursday
+28        29 2024-03-15         1         103         2    NaN     Friday
+29        30 2024-03-15         2         104         1   25.0     Friday
+30        31 2024-03-16         3         105         2   30.0   Saturday
+31        32 2024-03-16         1         101         3   10.0   Saturday
+32        33 2024-03-17         2         102         2   15.0     Sunday
+33        34 2024-03-17         3         103         1   20.0     Sunday
+34        35 2024-03-18         1         104         4   25.0     Monday
+35        36 2024-03-18         2         105         2    NaN     Monday
+36        37 2024-03-19         3         101         1   10.0    Tuesday
+37        38 2024-03-19         1         102         5   15.0    Tuesday
+38        39 2024-03-20         2         103         3   20.0  Wednesday
+39        40 2024-03-20         3         104         2   25.0  Wednesday
+40        41 2024-03-21         1         105         4   30.0   Thursday
+41        42 2024-03-21         2         101         1   10.0   Thursday
+42        43 2024-03-22         3         102         3    NaN     Friday
+43        44 2024-03-22         1         103         2   20.0     Friday
+44        45 2024-03-23         2         104         1   25.0   Saturday
+45        46 2024-03-23         3         105         2   30.0   Saturday
+46        47 2024-03-24         1         101         3   10.0     Sunday
+47        48 2024-03-24         2         102         2   15.0     Sunday
+48        49 2024-03-25         3         103         1   20.0     Monday
+49        50 2024-03-25         1         104         4   25.0     Monday
 ```
 
 ## Завдання 5: Додавання нового стовпця
@@ -43,21 +93,126 @@
 
 ### Виведення програми
 ```
-# Результат виконання коду
+store_id  product_id  quantity  price    weekday
+0          1         101         3   10.0     Friday
+1          2         102         2   15.0     Friday
+2          1         103         1   20.0   Saturday
+3          3         101         4   10.0   Saturday
+4          2         104         2   25.0     Sunday
+5          1         102         5    NaN     Sunday
+6          3         105         1   30.0     Monday
+7          1         101         2   10.0     Monday
+8          2         103         3   20.0    Tuesday
+9          3         104         2   25.0    Tuesday
+10         1         105         4   30.0  Wednesday
+11         2         101         1   10.0  Wednesday
+12         3         102         3   15.0   Thursday
+13         1         103         2   20.0   Thursday
+14         2         104         1    NaN     Friday
+15         3         105         2   30.0     Friday
+16         1         101         3   10.0   Saturday
+17         2         102         2   15.0   Saturday
+18         3         103         1   20.0     Sunday
+19         1         104         4   25.0     Sunday
+20         2         105         2   30.0     Monday
+21         3         101         1   10.0     Monday
+22         1         102         5   15.0    Tuesday
+23         2         103         3   20.0    Tuesday
+24         3         104         2   25.0  Wednesday
+25         1         105         4   30.0  Wednesday
+26         2         101         1   10.0   Thursday
+27         3         102         3   15.0   Thursday
+28         1         103         2    NaN     Friday
+29         2         104         1   25.0     Friday
+30         3         105         2   30.0   Saturday
+31         1         101         3   10.0   Saturday
+32         2         102         2   15.0     Sunday
+33         3         103         1   20.0     Sunday
+34         1         104         4   25.0     Monday
+35         2         105         2    NaN     Monday
+36         3         101         1   10.0    Tuesday
+37         1         102         5   15.0    Tuesday
+38         2         103         3   20.0  Wednesday
+39         3         104         2   25.0  Wednesday
+40         1         105         4   30.0   Thursday
+41         2         101         1   10.0   Thursday
+42         3         102         3    NaN     Friday
+43         1         103         2   20.0     Friday
+44         2         104         1   25.0   Saturday
+45         3         105         2   30.0   Saturday
+46         1         101         3   10.0     Sunday
+47         2         102         2   15.0     Sunday
+48         3         103         1   20.0     Monday
+49         1         104         4   25.0     Monday
 ```
 
 ## Завдання 7: Обробка пропущених значень
 
 ### Виведення програми
 ```
-# Результат виконання коду
+ store_id  product_id  quantity  price    weekday
+0          1         101         3   10.0     Friday
+1          2         102         2   15.0     Friday
+2          1         103         1   20.0   Saturday
+3          3         101         4   10.0   Saturday
+4          2         104         2   25.0     Sunday
+5          1         102         5    NaN     Sunday
+6          3         105         1   30.0     Monday
+7          1         101         2   10.0     Monday
+8          2         103         3   20.0    Tuesday
+9          3         104         2   25.0    Tuesday
+10         1         105         4   30.0  Wednesday
+11         2         101         1   10.0  Wednesday
+12         3         102         3   15.0   Thursday
+13         1         103         2   20.0   Thursday
+14         2         104         1    NaN     Friday
+15         3         105         2   30.0     Friday
+16         1         101         3   10.0   Saturday
+17         2         102         2   15.0   Saturday
+18         3         103         1   20.0     Sunday
+19         1         104         4   25.0     Sunday
+20         2         105         2   30.0     Monday
+21         3         101         1   10.0     Monday
+22         1         102         5   15.0    Tuesday
+23         2         103         3   20.0    Tuesday
+24         3         104         2   25.0  Wednesday
+25         1         105         4   30.0  Wednesday
+26         2         101         1   10.0   Thursday
+27         3         102         3   15.0   Thursday
+28         1         103         2    NaN     Friday
+29         2         104         1   25.0     Friday
+30         3         105         2   30.0   Saturday
+31         1         101         3   10.0   Saturday
+32         2         102         2   15.0     Sunday
+33         3         103         1   20.0     Sunday
+34         1         104         4   25.0     Monday
+35         2         105         2    NaN     Monday
+36         3         101         1   10.0    Tuesday
+37         1         102         5   15.0    Tuesday
+38         2         103         3   20.0  Wednesday
+39         3         104         2   25.0  Wednesday
+40         1         105         4   30.0   Thursday
+41         2         101         1   10.0   Thursday
+42         3         102         3    NaN     Friday
+43         1         103         2   20.0     Friday
+44         2         104         1   25.0   Saturday
+45         3         105         2   30.0   Saturday
+46         1         101         3   10.0     Sunday
+47         2         102         2   15.0     Sunday
+48         3         103         1   20.0     Monday
+49         1         104         4   25.0     Monday
+
 ```
 
 ## Завдання 8: Створення зведеної таблиці
 
 ### Виведення програми
 ```
-# Результат виконання коду
+weekday   Friday  Monday  Saturday  Sunday  Thursday  Tuesday  Wednesday
+store_id                                                                
+1           20.0    25.0      20.0    25.0      30.0     15.0       30.0
+2           25.0    30.0      25.0    25.0      10.0     20.0       20.0
+3           30.0    30.0      30.0    20.0      15.0     25.0       25.0
 ```
 
 ## Контрольне запитання
